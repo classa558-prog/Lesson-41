@@ -1,0 +1,48 @@
+from tkinter import *
+from tkinter.ttk import Combobox
+from PIL import Image, ImageTk
+Window = Tk()
+Window.title("Restaurant Management System")
+Window.geometry("800x600")
+Canvas1 = Canvas(Window, width=800, height=600)
+Canvas1.pack()
+Main_Frame = Frame(Window, width=550, height=350, bg="white", relief=GROOVE, bd=5)
+Main_Frame.place(x=150, y=150)
+Img1 = Image.open("Food.jpg")
+Img1 = Img1.resize((800, 600), Image.Resampling.LANCZOS)
+Img1 = ImageTk.PhotoImage(Img1)
+text1 = Label(Window, text="Restaurant Management System", font=("Arial", 30, "bold"), fg="white", bg="black")
+text1.place(x=125, y=50)
+Canvas1.create_image(0, 0, anchor=NW, image=Img1)
+label1 = Label(Window, text="Fries meal ($2.50)", font=("Arial", 10, "bold"), fg="black")
+Entry1 = Entry(Window, width=10, font=("Arial", 10, "bold"))
+label2 = Label(Window, text="Burger meal ($5.00)", font=("Arial", 10, "bold"), fg="black")
+Entry2 = Entry(Window, width=10, font=("Arial", 10, "bold"))
+label3 = Label(Window, text="Pizza meal ($8.00)", font=("Arial", 10, "bold"), fg="black")
+Entry3 = Entry(Window, width=10, font=("Arial", 10, "bold"))
+label4 = Label(Window, text="Lunch meal ($10.00)", font=("Arial", 10, "bold"), fg="black")
+Entry4 = Entry(Window, width=10, font=("Arial", 10, "bold"))
+label5 = Label(Window, text="Drink ($1.50)", font=("Arial", 10, "bold"), fg="black")
+Entry5 = Entry(Window, width=10, font=("Arial", 10, "bold"))
+Currency_label = Label(Window, text="Select Currency:", font=("Arial", 10, "bold"), fg="black")
+Currency = Combobox(Window, values=["USD", "EUR", "GBP", "JPY"], font=("Arial", 10, "bold"), width=10)
+
+Place1 = Button(Window, text="Place Order", font=("Arial", 10, "bold"), fg="white", bg="green", width=15)
+
+label1.place(x=155, y=175)
+Entry1.place(x=560, y=175)
+label2.place(x=155, y=225)
+Entry2.place(x=560, y=225)
+label3.place(x=155, y=275)
+Entry3.place(x=560, y=275)
+label4.place(x=155, y=325)
+Entry4.place(x=560, y=325)
+label5.place(x=155, y=375)
+Entry5.place(x=560, y=375)
+Currency_label.place(x=155, y=425)
+Currency.place(x=560, y=425)
+Place1.place(x=350, y=450)
+
+
+
+Window.mainloop()
